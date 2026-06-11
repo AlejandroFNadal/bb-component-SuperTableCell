@@ -1,0 +1,22 @@
+/*
+ * Fix for Budibase issue #18625 - pickers (date picker, etc.) displaced to the
+ * bottom-right, outside the modal, when opened inside a modal component.
+ *
+ * Root cause: this plugin bundles Budibase's bbui Modal component, which does a
+ * global `import "@spectrum-css/modal/dist/index-vars.css"`. That stock Spectrum
+ * stylesheet ships inside plugin.min.js and is injected into the host app, where
+ * it re-introduces `transform: translateY(0)` on `.spectrum-Modal.is-open`.
+ *
+ * Budibase deliberately sets `transform: none` on its modals so that popovers
+ * (which use `position: fixed` and are portalled inside the modal) stay
+ * viewport-anchored. A non-`none` transform makes the modal a containing block
+ * for those fixed-position popovers, so they get positioned relative to the
+ * centred modal instead of the viewport and fly to the bottom-right.
+ *
+ * Re-assert Budibase's intended behaviour for any app that loads this plugin.
+ * `!important` beats the leaked `.spectrum-Modal.is-open` rule regardless of
+ * source order. The fullscreen-takeover variant already uses `transform: none`.
+ */
+.spectrum-Modal {
+  transform: none !important;
+}

@@ -1,6 +1,7 @@
 import Wrapper from "./lib/Wrapper.svelte"
 import schema from "./schema.json"
 import pkg from "./package.json"
+import "./src/fix-modal-transform.css"
 
 if (window) {
     const plugin = { Component: Wrapper, schema, version: pkg.version }
